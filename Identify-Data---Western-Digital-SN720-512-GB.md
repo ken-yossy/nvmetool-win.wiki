@@ -186,7 +186,7 @@ There is nothing of note. It seems a solid drive.
 
 # Identify Namespace Data
 
-It says that 4 KiB / sector (LBAF1) is better on performance rather than 512 Byte / sector (LBAF0).
+It says that 4 KiB / sector (LBAF1) is better on performance rather than 512 Byte / sector (LBAF0). What is the ``best''?
 
 ```
 [M] Namespace Size (NSZE): 1000215216 (sectors)
