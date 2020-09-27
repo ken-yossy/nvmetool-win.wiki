@@ -4,7 +4,7 @@ Following page contains how to interpret the outputs of this tool.
 
 Following pages contain Identify Controller / Namespace Data of some NVMe SSDs retrieved by this tool.
 
-* Western Digital, [SN720 512 GB](Identify-Data---Western-Digital-SN720-512-GB)
+* Western Digital, [SN720 512 GB](Identify-Data-of-a-Western-Digital-SN720-512-GB)
 * BIOSTAR, M700 256 GB
 * Kioxia, EXCERIA 256 GB
 * Samsung, 970 EVO Plus 500 GB
