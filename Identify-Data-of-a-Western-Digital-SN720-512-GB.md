@@ -1,6 +1,6 @@
 # Identify Controller Data
 
-Note: Serial Number is masked
+Note: Serial Number and NVM Subsystem NVMe Qualified Name (partially) are masked
 
 There is nothing of note. It seems a solid drive.
 
@@ -106,7 +106,7 @@ There is nothing of note. It seems a solid drive.
 [O] Atomic Compare & Write Unit (ACWU): 0 = Compare and Write is not a supported in fused command
 [O] SGL Support (SGLS):
         bit [  1:  0] 0 = SGLs are not supported
-[M] NVM Subsystem NVMe Qualified Name (SUBNQN): nqn.2018-01.com.wdc:nguid:184889806577-0001-001B448B448DF0E5
+[M] NVM Subsystem NVMe Qualified Name (SUBNQN): nqn.2018-01.com.wdc:nguid:-----0001-001B448B448DF0E5
 [M] Power State 0 Descriptor (PSD0):
         bit [183:182] 0 = Active Power Scale (APS) is not reported
         bit [178:176] 0 = Active Power Workload (APW) is no workload
@@ -186,6 +186,8 @@ There is nothing of note. It seems a solid drive.
 
 # Identify Namespace Data
 
+Note: Namespace Globally Unique Identifier is partially masked
+
 It says that 4 KiB / sector (LBAF1) is better on performance rather than 512 Byte / sector (LBAF0). What is the ``best''?
 
 ```
@@ -235,7 +237,7 @@ It says that 4 KiB / sector (LBAF1) is better on performance rather than 512 Byt
 [O] Namespace Globally Unique Identifier (NGUID):
         byte [ 15: 11] 8B448DF0E5 (Extension identifier assigned by the vendor)
         byte [ 10:  8] 001B44 (Organizationally Unique Identifier (OUI))
-        byte [  7:  0] 1848898065770001 (Vendor specific extension identifier)
+        byte [  7:  0] ---- (Vendor specific extension identifier)
 [O] IEEE Extended Unique Identifier (EUI64):
         byte [  7:  3] 8B448DF0E5 (Extension identifier assigned by the vendor)
         byte [  2:  0] 001B44 (Organizationally Unique Identifier (OUI))
