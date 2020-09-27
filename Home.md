@@ -6,5 +6,5 @@ Following pages contain Identify Controller / Namespace Data of some NVMe SSDs r
 
 * Western Digital, [SN720 512 GB](Identify-Data-of-a-Western-Digital-SN720-512-GB)
 * BIOSTAR, [M700 256 GB](Identify-Data-of-a-BIOSTAR-M700-256-GB)
-* Kioxia, EXCERIA 256 GB
+* Kioxia, [EXCERIA 256 GB](Identify-Data-of-a-Kioxia-EXCERIA-256-GB)
 * Samsung, 970 EVO Plus 500 GB
