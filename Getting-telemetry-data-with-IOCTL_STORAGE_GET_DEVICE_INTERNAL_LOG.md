@@ -2,7 +2,7 @@ _writing in progress_
 
 # Abstract
 
-NVMe specification<sup>[1]</sup> defines two kinds of telemetry data; Host-Initiated and Controller-Initiated telemetry data.
+NVMe specification<sup>[1]</sup> defines two kinds of telemetry data; Host-Initiated and Controller-Initiated.
 
 In [2], it is said that multiple ways to retrieve are supported in Windows 10. 
 
@@ -17,6 +17,12 @@ But in [2], we can find the following description.
 And [@tim-oleksii](https://github.com/tim-oleksii) said "Create Telemetry Host-Initiated Data" bit can be set to `1b` by issuing `Get Log Page` command with `IOCTL_STORAGE_GET_DEVICE_INTERNAL_LOG`.
 
 In this page, procedure and behavior of Windows along issuing `DeviceIoControl()` with `IOCTL_STORAGE_GET_DEVICE_INTERNAL_LOG`, and requirements for storage to successfully response to the request (command) that I found are summarized.
+
+# Note
+
+The content of this page includes descriptions that are not confirmed by official specification(s).
+
+So it includes many guesses based on the observations from results of experiments. 
 
 # Environment
 
@@ -47,7 +53,9 @@ The first command is with "Create Telemetry Host-Initiated Data" is set to `1b`,
 It seems that Windows tries to initiate telemetry logging at first, and to retrieve existing telemetry data after that (devided into multiple times if needed).
 
 And NVMe storage needs to create the response data format for the first command to be adapted to Windows' expected data, not to the one NVMe specification defines.
-  
+
+Note that, the device driver does not use "Log Page Offset Lower" (LPOL) and "Log Page Offset Upper" (LPOU) for commands, so the value of "Create Telemetry Host-Initiated Data" is the only way to distinguish the device driver requests telemetry header or telemetry data.
+
 ## Response Data Format
 In [4], it is said that the response data format for `DeviceIoControl()` with `IOCTL_STORAGE_GET_DEVICE_INTERNAL_LOG` is `DEVICE_INTERNAL_STATUS_DATA`.
 
@@ -89,10 +97,21 @@ typedef struct _Telemetry_Host_Initiated_Log {
 ```
 You can find the two format are similar but different...
 
-The response for the first command should follow the data format of the structure `DEVICE_INTERNAL_STATUS_DATA`, and the one for others is seemed to be not specified (no data format is defined; treated as raw data).
+The response for the first command should follow the data format of the structure `DEVICE_INTERNAL_STATUS_DATA`, and the one for others is seemed to be not specified (treated as raw data).
 
-The responses for the other commands
 # Requirements for NVMe storage to successfully respond to the command
+
+To successfully respond to the `Get Log Page` command for "Telemetry Host-Initiated" with "Create Telemetry Host-Initiated Data" is set to `1b` from the device driver (the first command), NVMe storage should not send the response data followed by the NVMe spec as mentioned above.
+
+Only one thing is needed; the value of `DEVICE_INTERNAL_STATUS_DATA.T10VendorId` is properly set.
+
+1. Allocate memory for the structure `DEVICE_INTERNAL_STATUS_DATA`
+2. `DEVICE_INTERNAL_STATUS_DATA.T10VendorId` is properly set
+3. Send the data to host
+
+That's all.....it is ok that the values other than `DEVICE_INTERNAL_STATUS_DATA.T10VendorId` is set to zero.
+
+As far as I tested, the _proper value_ for `DEVICE_INTERNAL_STATUS_DATA.T10VendorId` is `0x100000000`. Perhaps, it is one of the _proper values_. With `0x0`, `DeviceIoControl()` returns error. I'm afraid that the value of the member should be the official assigned value...
 
 # Acknowledgement
 
