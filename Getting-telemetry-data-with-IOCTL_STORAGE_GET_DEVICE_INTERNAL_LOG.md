@@ -89,6 +89,8 @@ typedef struct _Telemetry_Host_Initiated_Log {
 ```
 You can find the two format are similar but different...
 
+The response for the first command should follow the data format of the structure `DEVICE_INTERNAL_STATUS_DATA`, and the one for others is seemed to be not specified (no data format is defined; treated as raw data).
+
 The responses for the other commands
 # Requirements for NVMe storage to successfully respond to the command
 
