@@ -40,11 +40,11 @@ These are going to be pushed to [an another repository](https://github.com/ken-y
 
 ## Overview
 
-When `DeviceIoControl()` with `IOCTL_STORAGE_GET_DEVICE_INTERNAL_LOG` targeted to NVMe storage is issued, Windows' inbox NVMe device driver ("the device driver") issues `Get Log Page` command **twice** if telemetry data is available. 
+When `DeviceIoControl()` with `IOCTL_STORAGE_GET_DEVICE_INTERNAL_LOG` targeted to NVMe storage is issued, Windows' inbox NVMe device driver ("the device driver") issues `Get Log Page` command **multiple times** if telemetry data is available. 
 
-The first command is with "Create Telemetry Host-Initiated Data" is set to `1b`, and second one is with "Create Telemetry Host-Initiated Data" is set to `0b`.
+The first command is with "Create Telemetry Host-Initiated Data" is set to `1b`, and others are with "Create Telemetry Host-Initiated Data" is set to `0b`.
 
-It seems that Windows tries to initiate telemetry logging at first, and to retrieve existing telemetry data after that.
+It seems that Windows tries to initiate telemetry logging at first, and to retrieve existing telemetry data after that (devided into multiple times if needed).
 
 And NVMe storage needs to create the response data format for the first command to be adapted to Windows' expected data, not to the one NVMe specification defines.
   
@@ -89,6 +89,7 @@ typedef struct _Telemetry_Host_Initiated_Log {
 ```
 You can find the two format are similar but different...
 
+The responses for the other commands
 # Requirements for NVMe storage to successfully respond to the command
 
 # Acknowledgement
