@@ -1,5 +1,3 @@
-_writing in progress_
-
 # Abstract
 
 NVMe specification<sup>[1]</sup> defines two kinds of telemetry data; Host-Initiated and Controller-Initiated.
@@ -101,7 +99,7 @@ The response for the first command should follow the data format of the structur
 
 # Requirements for NVMe storage to successfully respond to the command
 
-To successfully respond to the `Get Log Page` command for "Telemetry Host-Initiated" with "Create Telemetry Host-Initiated Data" is set to `1b` from the device driver (the first command), NVMe storage should not send the response data followed by the NVMe spec as mentioned above.
+To successfully respond to the `Get Log Page` command for "Telemetry Host-Initiated" with "Create Telemetry Host-Initiated Data" is set to `1b` from the device driver (the first command), NVMe storage is required to send the response data followed to `DEVICE_INTERNAL_STATUS_DATA`, not to the NVMe spec, as mentioned above.
 
 Only one thing is needed; the value of `DEVICE_INTERNAL_STATUS_DATA.T10VendorId` is properly set.
 
@@ -111,7 +109,7 @@ Only one thing is needed; the value of `DEVICE_INTERNAL_STATUS_DATA.T10VendorId`
 
 That's all.....it is ok that the values other than `DEVICE_INTERNAL_STATUS_DATA.T10VendorId` is set to zero.
 
-As far as I tested, the _proper value_ for `DEVICE_INTERNAL_STATUS_DATA.T10VendorId` is `0x100000000`. Perhaps, it is one of the _proper values_. With `0x0`, `DeviceIoControl()` returns error. I'm afraid that the value of the member should be the official assigned value...
+As far as I tested, one of the _proper values_ for `DEVICE_INTERNAL_STATUS_DATA.T10VendorId` is `0x100000000`. `0x0` is not (`DeviceIoControl()` returns error).
 
 # Acknowledgement
 
