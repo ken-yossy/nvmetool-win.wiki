@@ -46,7 +46,7 @@ The first command is with "Create Telemetry Host-Initiated Data" is set to `1b`,
 
 It seems that Windows tries to initiate telemetry logging at first, and to retrieve existing telemetry data after that.
 
-And the response data format for the first command needs to be adapted to Windows' expected data, not to the one NVMe specification defines.
+And NVMe storage needs to create the response data format for the first command to be adapted to Windows' expected data, not to the one NVMe specification defines.
   
 ## Response Data Format
 In [4], it is said that the response data format for `DeviceIoControl()` with `IOCTL_STORAGE_GET_DEVICE_INTERNAL_LOG` is `DEVICE_INTERNAL_STATUS_DATA`.
@@ -70,7 +70,7 @@ typedef struct _DEVICE_INTERNAL_STATUS_DATA {
 ```
 The data layout of this structure is similar but DIFFERENT from the "Telemetry Host-Initiated Log" defined in NVMe spec.
 
-The following structure is C-structure style of the "Telemetry Host-Initiated Log" defined in NVMe spec.
+The following C-style structure is the "Telemetry Host-Initiated Log" defined in NVMe spec.
 
 ```
 typedef struct _Telemetry_Host_Initiated_Log {
@@ -87,6 +87,7 @@ typedef struct _Telemetry_Host_Initiated_Log {
   uint8_t   host_initiated_data_block; // real data block follows
 };
 ```
+You can find the two format are similar but different...
 
 # Requirements for NVMe storage to successfully respond to the command
 
