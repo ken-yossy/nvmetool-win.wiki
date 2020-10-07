@@ -1,0 +1,64 @@
+_writing in progress_
+
+# Abstract
+
+NVMe specification<sup>[1]</sup> defines two kinds of telemetry data; Host-Initiated and Controller-Initiated telemetry data.
+
+In [2], it is said that multiple ways to retrieve are supported in Windows 10. 
+
+A straight forward way to do it is issuing `DeviceIoControl()` with `IOCTL_STORAGE_QUERY_PROPERTY`; the same as other log pages (ex. SMART / Health Information Log Page).
+
+As far as I have tested, it is not able to issue a `Get Log Page` command with Log Identifier = `07h` (Telemetry Host-Initiated) and "Create Telemetry Host-Initiated Data" = `1b`.
+
+But in [2], we can find the following description.
+ 
+> For host telemetry, this is also available through IOCTL_STORAGE_GET_DEVICE_INTERNAL_LOG starting with Windows 10, version 2004.
+
+And [@tim-oleksii](https://github.com/tim-oleksii) said "Create Telemetry Host-Initiated Data" bit can be set to `1b` by issuing `Get Log Page` command with `IOCTL_STORAGE_GET_DEVICE_INTERNAL_LOG`.
+
+In this page, procedure and behavior of Windows along issuing `DeviceIoControl()` with `IOCTL_STORAGE_GET_DEVICE_INTERNAL_LOG`, and requirements for storage to successfully response to the request (command) that I found are summarized.
+
+# Environment
+
+I used qemu<sup>[3]</sup> emulated NVMe storage, it was attached to Windows 10 Insider Preview (build 20175) as a guest OS on qemu.
+
+```
+---------------------------------------------
+| Qemu                                      |
+| --------------           ---------------- |
+| |            | PCIe/NVMe |              | |
+| | Windows 10 |===========| emulated     | |
+| |            | -> cmd    | NVMe storage | |
+| -------------- <- resp   ---------------- |
+---------------------------------------------
+```
+All changes and customizes to the behaviors of storage are made to the emulation codes of NVMe storage in qemu.
+
+These are going to be pushed to [an another repository](https://github.com/ken-yossy/nvme-model-for-qemu) soon.
+
+# Behavior of Windows 10
+
+When `DeviceIoControl()` with `IOCTL_STORAGE_GET_DEVICE_INTERNAL_LOG` targeted to NVMe storage is issued, Windows' inbox NVMe device driver ("the device driver") issues `Get Log Page` command **twice** if telemetry data is available. 
+
+The first command is with "Create Telemetry Host-Initiated Data" is set to `1b`, and second one is with "Create Telemetry Host-Initiated Data" is set to `0b`.
+
+It seems that Windows tries to initiate telemetry logging at first, and to retrieve existing telemetry data after that.
+
+
+# Requirements for NVMe storage to successfully respond to the command
+
+# Acknowledgement
+
+I appreciate [@tim-oleksii](https://github.com/tim-oleksii) to comments and sample code in [issue #6](https://github.com/ken-yossy/nvmetool-win/issues/6). 
+ 
+# Reference
+
+[1] NVM Express, _"NVM Express<sup>TM</sup> Base Specification"_, Revision 1.3d, March 20, 2019
+
+[2] Microsoft, _"[StorNVMe feature support](https://docs.microsoft.com/en-us/windows-hardware/drivers/storage/stornvme-feature-support)"_, retrieved October 7, 2020
+
+[3] _[Qemu](https://www.qemu.org/)_, retrieved October 7, 2020
+
+[2] Microsoft, _"[IOCTL_STORAGE_GET_DEVICE_INTERNAL_LOG IOCTL (ntddstor.h)](https://docs.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddstor/ni-ntddstor-ioctl_storage_get_device_internal_log)"_, retrieved October 7, 2020
+
+[3] Microsoft, _"[DEVICE_INTERNAL_STATUS_DATA structure (ntddstor.h)](https://docs.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddstor/ns-ntddstor-device_internal_status_data)"_, retrieved October 7, 2020
