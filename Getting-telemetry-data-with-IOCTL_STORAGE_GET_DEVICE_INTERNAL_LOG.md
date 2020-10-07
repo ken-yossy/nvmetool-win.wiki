@@ -25,7 +25,7 @@ I used qemu<sup>[3]</sup> emulated NVMe storage, it was attached to Windows 10 I
 ```
 ---------------------------------------------
 | Qemu                                      |
-| --------------           ---------------- |
+| -------------- emulated  ---------------- |
 | |            | PCIe/NVMe |              | |
 | | Windows 10 |===========| emulated     | |
 | |            | -> cmd    | NVMe storage | |
@@ -38,12 +38,55 @@ These are going to be pushed to [an another repository](https://github.com/ken-y
 
 # Behavior of Windows 10
 
+## Overview
+
 When `DeviceIoControl()` with `IOCTL_STORAGE_GET_DEVICE_INTERNAL_LOG` targeted to NVMe storage is issued, Windows' inbox NVMe device driver ("the device driver") issues `Get Log Page` command **twice** if telemetry data is available. 
 
 The first command is with "Create Telemetry Host-Initiated Data" is set to `1b`, and second one is with "Create Telemetry Host-Initiated Data" is set to `0b`.
 
 It seems that Windows tries to initiate telemetry logging at first, and to retrieve existing telemetry data after that.
 
+And the response data format for the first command needs to be adapted to Windows' expected data, not to the one NVMe specification defines.
+  
+## Response Data Format
+In [4], it is said that the response data format for `DeviceIoControl()` with `IOCTL_STORAGE_GET_DEVICE_INTERNAL_LOG` is `DEVICE_INTERNAL_STATUS_DATA`.
+
+Structure `DEVICE_INTERNAL_STATUS_DATA` is defined as follows<sup>[5]</sup>.
+```
+typedef struct _DEVICE_INTERNAL_STATUS_DATA {
+  ULONG     Version;
+  ULONG     Size;
+  ULONGLONG T10VendorId;
+  ULONG     DataSet1Length;
+  ULONG     DataSet2Length;
+  ULONG     DataSet3Length;
+  ULONG     DataSet4Length;
+  UCHAR     StatusDataVersion;
+  UCHAR     Reserved[3];
+  UCHAR     ReasonIdentifier[128];
+  ULONG     StatusDataLength;
+  UCHAR     StatusData[ANYSIZE_ARRAY];
+} DEVICE_INTERNAL_STATUS_DATA, *PDEVICE_INTERNAL_STATUS_DATA;
+```
+The data layout of this structure is similar but DIFFERENT from the "Telemetry Host-Initiated Log" defined in NVMe spec.
+
+The following structure is C-structure style of the "Telemetry Host-Initiated Log" defined in NVMe spec.
+
+```
+typedef struct _Telemetry_Host_Initiated_Log {
+  uint8_t   log_identifier; // shall be set to 07h
+  uint8_t   reserved0[4];
+  uint8_t   ieee[3];
+  uint16_t  data_area_1_last_block;
+  uint16_t  data_area_2_last_block;
+  uint16_t  data_area_3_last_block;
+  uint8_t   reserved1[368];
+  uint8_t   ctlr_initiated_data_available;
+  uint8_t   ctlr_initiated_data_gen_num;
+  uint8_t   reason_identifier[128];
+  uint8_t   host_initiated_data_block; // real data block follows
+};
+```
 
 # Requirements for NVMe storage to successfully respond to the command
 
@@ -59,6 +102,6 @@ I appreciate [@tim-oleksii](https://github.com/tim-oleksii) to comments and samp
 
 [3] _[Qemu](https://www.qemu.org/)_, retrieved October 7, 2020
 
-[2] Microsoft, _"[IOCTL_STORAGE_GET_DEVICE_INTERNAL_LOG IOCTL (ntddstor.h)](https://docs.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddstor/ni-ntddstor-ioctl_storage_get_device_internal_log)"_, retrieved October 7, 2020
+[4] Microsoft, _"[IOCTL_STORAGE_GET_DEVICE_INTERNAL_LOG IOCTL (ntddstor.h)](https://docs.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddstor/ni-ntddstor-ioctl_storage_get_device_internal_log)"_, retrieved October 7, 2020
 
-[3] Microsoft, _"[DEVICE_INTERNAL_STATUS_DATA structure (ntddstor.h)](https://docs.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddstor/ns-ntddstor-device_internal_status_data)"_, retrieved October 7, 2020
+[5] Microsoft, _"[DEVICE_INTERNAL_STATUS_DATA structure (ntddstor.h)](https://docs.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddstor/ns-ntddstor-device_internal_status_data)"_, retrieved October 7, 2020
