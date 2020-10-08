@@ -149,6 +149,10 @@ According to the TCG spec<sup>[2][3][4][5][6]</sup>, this data is interpreted as
 | 179:176 |  | Unused Key Count | 9h | 9 | |
 | 183:180 | | Maximum Ranges Per Namespace | 8h | 8 |  |
 
+# Acknowledgement
+
+I appreciate Jason to comments and suggestions in [issue #2](https://github.com/ken-yossy/nvmetool-win/issues/2).
+ 
 # Reference
 
 [1] Samsung, _"[970 EVO Plus](https://www.samsung.com/semiconductor/minisite/jp/ssd/consumer/970evoplus/)"_, retrieved on September 26, 2020
