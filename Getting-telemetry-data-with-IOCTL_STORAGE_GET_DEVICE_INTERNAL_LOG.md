@@ -38,7 +38,7 @@ I used qemu<sup>[3]</sup> emulated NVMe storage, it was attached to Windows 10 I
 ```
 All changes and customizes to the behaviors of storage are made to the emulation codes of NVMe storage in qemu.
 
-These have already been pushed to [an another repository](https://github.com/ken-yossy/nvme-model-for-qemu).
+They have already been pushed to [an another repository](https://github.com/ken-yossy/nvme-model-for-qemu).
 
 # Behavior of Windows 10
 
