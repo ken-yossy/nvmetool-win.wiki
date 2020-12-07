@@ -7,7 +7,7 @@ This is a device with NVMe 1.4.
 ```
 [M] PCI Vendor ID (VID): 0x15B7
 [M] PCI Subsystem Vendor ID (SSVID): 0x15B7
-[M] Serial Number (SN): ---
+[M] Serial Number (SN): (snip)
 [M] Model Number (MN): WDC WDS250G2B0C-00PXH0
 [M] Firmware Revision (FR): 211070WD
 [M] Recommended Arbitration Burst (RAB): 4 (means 16)
@@ -168,7 +168,7 @@ This is a device with NVMe 1.4.
         bit [  1:  0] 0 = SGLs are not supported
 [O] Maximum Number of Allowed Namespaces (MNAN):
         0 (Maximum number of namespaces supported by the NVM subsystem is less than or equal to the value in the NN field)
-[M] NVM Subsystem NVMe Qualified Name (SUBNQN): nqn.2018-01.com.wdc:nguid:---
+[M] NVM Subsystem NVMe Qualified Name (SUBNQN): nqn.2018-01.com.wdc:nguid:(snip)
 [M] Power State 0 Descriptor (PSD0):
         bit [183:182] 2 = Active Power Scale (APS) is 0.01 W (10 mW)
         bit [178:176] 2 = Active Power Workload (APW) is workload #2 (Heavy Sequential Writes)
@@ -247,3 +247,75 @@ This is a device with NVMe 1.4.
 ```
 
 # Identify Namespace Data
+
+```
+[M] Namespace Size (NSZE): 488397168 (sectors)
+[M] Namespace Capacity (NCAP): 488397168 (sectors)
+[M] Namespace Utilization (NUSE): 488397168 (sectors)
+[M] Namespace Features (NSFEAT):
+        bit [      4] 0 = Does not support NPWG, NPWA, NPDG, NPDA, and NOWS
+        bit [      3] 0 = NGUID and EUI64 may be reused
+        bit [      2] 0 = Does not support Deallocated or Unwritten Logical Block error
+        bit [      1] 1 = Use NAWUN, NAWUPF, and NACWU
+        bit [      0] 0 = Does not support thin provisioning
+[M] Number of LBA Formats (NLBAF): 1 = Supports 2 format(s)
+[M] Formatted LBA Size (FLBAS):
+        bit [      4] 0 = All of the metadata is transferred as a separate contiguous buffer of data
+        bit [  3:  0] 0 = LBA format is no.0 (LBAF0)
+[M] Metadata Capabilities (MC):
+        bit [      1] 0 = Does not support the metadata being transferred as part of a separate buffer
+        bit [      0] 0 = Does not support the metadata being transferred as part of an extended data LBA
+[M] End-to-end Data Protection Capabilities (DPC):
+        bit [      4] 0 = Does not support protection information transferred as the last eight bytes of metadata
+        bit [      3] 0 = Does not support protection information transferred as the first eight bytes of metadata
+        bit [      2] 0 = Does not support Protection Information Type 3
+        bit [      1] 0 = Does not support Protection Information Type 2
+        bit [      0] 0 = Does not support Protection Information Type 1
+[M] End-to-end Data Protection Settings (DPS):
+        bit [      3] 0 = The protection information, if enabled, is transferred as the last eight bytes of metadata
+        bit [  2:  0] 0 = Protection information is not enabled
+[O] Namespace Multi-path I/O and Namespace Sharing Capabilities (NMIC):
+        bit [      0] 0 = Is a private namespace and is able to be attached to only one controller at a time
+[O] Reservation Capabilities (RESCAP):
+        bit [  7:  0] 00h = Does not support Reservations
+[O] Format Progress Indicator (FPI):
+        bit [      7] 1 = Supports Format Progress Indicator defined by bits 6:0 in this field
+        bit [  6:  0] 0 = the percentage of Format NVM command that remains to be completed (%)
+[O] Deallocate Logical Block Features (DLFEAT):
+        bit [      4] 0 = Guard field for the deallocated logical blocks that contain protection information is set to FFFFh.
+        bit [      3] 1 = Supports Deallocate bit in Write Zeroes command for this namespace.
+        bit [  2:  0] 1 = A deallocated logical block returns all bytes cleared to 0h
+[O] Namespace Atomic Write Unit Normal (NAWUN): 7 (means 8 sector(s))
+[O] Namespace Atomic Write Unit Power Fail (NAWUPF): 7 (means 8 sector(s))
+[O] Namespace Atomic Compare & Write Unit (NACWU): 0 (The same size as that reported in the ACWU field)
+[O] Namespace Atomic Boundary Size Normal (NABSN): 7 (means 8 sector(s))
+[O] Namespace Atomic Boundary Offset (NABO): 7
+[O] Namespace Atomic Boundary Size Power Fail (NABSPF): 7 (means 8 sector(s))
+[O] Namespace Optimal IO Boundary (NOIOB): 0 (No optimal IO boundary is reported)
+[O] Namespace Preferred Write Granularity (NPWG): n/a = Does not support NPWG, NPWA, NPDG, NPDA, and NOWS
+[O] Namespace Preferred Write Alignment (NPWA): n/a = Does not support NPWG, NPWA, NPDG, NPDA, and NOWS
+[O] Namespace Preferred Deallocate Granularity (NPDG): n/a = Does not support NPWG, NPWA, NPDG, NPDA, and NOWS
+[O] Namespace Preferred Deallocate Alignment (NPDA): n/a = Does not support NPWG, NPWA, NPDG, NPDA, and NOWS
+[O] Namespace Optimal Write Size (NOWS): n/a = Does not support NPWG, NPWA, NPDG, NPDA, and NOWS
+[O] NVM Capacity (NVMCAP): 2238190125760 (bytes)
+[O] ANA Group Identifier (ANAGRPID): n/a (Does not support Asymmetric Namespace Access Reporting)
+[O] Namespace Attributes (NSATTR):
+        bit [      0] 0 = This namespace is not write protected
+[O] NVM Set Identifier (NVMSETID): n/a (Does not support NVM Set)
+[O] Endurance Group Identifier (ENDGID): n/a (Does not support Endurance Group)
+[O] Namespace Globally Unique Identifier (NGUID):
+        byte [ 15: 11] (snip) (Extension identifier assigned by the vendor)
+        byte [ 10:  8] 001B44 (Organizationally Unique Identifier (OUI))
+        byte [  7:  0] (snip) (Vendor specific extension identifier)
+[O] IEEE Extended Unique Identifier (EUI64):
+        byte [  7:  3] (snip) (Extension identifier assigned by the vendor)
+        byte [  2:  0] 001B44 (Organizationally Unique Identifier (OUI))
+[M] LBA Format 0 Support (LBAF0):
+        bit [ 25: 24] 2 = Relative Performance (RP): Good performance
+        bit [ 23: 16] 9 = LBA Data Size (LBADS): 512 bytes / sector
+        bit [ 15:  0] 0 = Metadata Size (MS): 0 bytes
+[O] LBA Format 1 Support (LBAF1):
+        bit [ 25: 24] 1 = Relative Performance (RP): Better performance
+        bit [ 23: 16] 12 = LBA Data Size (LBADS): 4096 bytes / sector
+        bit [ 15:  0] 0 = Metadata Size (MS): 0 bytes
+```
