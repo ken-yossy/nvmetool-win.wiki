@@ -177,6 +177,7 @@ Note: Serial Number is masked
         bit [     25] 1 = Non-operational state
         bit [     24] 1 = Max Power Scale (MXPS) is 0.0001 W (0.1 mW)
         bit [ 15:  0] 100 = Maximum Power (MP) is 10.00 (mW)
+```
 
 # Identify Namespace Data
 
