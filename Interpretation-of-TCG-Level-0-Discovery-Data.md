@@ -1,4 +1,4 @@
-# Sample data
+# Retrieved data
 
 Following data is retrieved from Samsung 970 EVO Plus<sup>[1]</sup>, right after PSID revert.
 
@@ -19,7 +19,7 @@ Following data is retrieved from Samsung 970 EVO Plus<sup>[1]</sup>, right after
  0x0B0  00  00  00  09  00  00  00  08   00  00  00  00  00  00  00  00   ........ ........
 ```
 
-# How to interpret
+# Content
 Level 0 Discovery header (48 bytes) exists at the head of Level 0 Discovery Data.
 
 After the header, Feature Descriptor(s) are located.
