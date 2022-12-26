@@ -1,7 +1,7 @@
 Following page contains TCG Level 0 discovery data retrieved from some drives:
 
 * [Sumsung 970 EVO Plus](TCG-Level-0-Discovery-Data-of-Sumsung-970-EVO-Plus)
-* [Sumsung 990 PRO](TCG-Level-0-Discovery-Data-of-Sumsung-990-PRO)
+* [Sumsung 990 PRO](TCG-Level-0-Discovery-Data-of-Sumsung-990-PRO) NEW!
 
 Following pages contain Identify Controller / Namespace Data of some NVMe SSDs retrieved by this tool:
 
