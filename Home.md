@@ -1,6 +1,6 @@
-Following page contains how to interpret the outputs of this tool:
+Following page contains TCG Level 0 discovery data retrieved from some drives:
 
-* [TCG Level 0 discovery data](Interpretation-of-TCG-Level-0-Discovery-Data)
+* [Sumsung 970 EVO Plus](TCG-Level-0-Discovery-Data-of-Sumsung-970-EVO-Plus)
 
 Following pages contain Identify Controller / Namespace Data of some NVMe SSDs retrieved by this tool:
 
