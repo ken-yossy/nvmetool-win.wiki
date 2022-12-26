@@ -10,6 +10,7 @@ Following pages contain Identify Controller / Namespace Data of some NVMe SSDs r
 * Kioxia, [EXCERIA 256 GB](Identify-Data-of-a-Kioxia-EXCERIA-256-GB)
 * Samsung, [970 EVO Plus 500 GB](Identify-Data-of-a-Samsung-970-EVO-Plus-500-GB)
 * Western Digital, [SN550 250GB](Identify-Data-of-a-Western-Digital-SN550-250-GB)
+* Samsung, 990 PRO 1TB (coming soon...)
 
 Following page contains some observations along developing and testing this tool:
 
