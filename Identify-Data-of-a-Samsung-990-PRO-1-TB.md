@@ -2,7 +2,7 @@
 
 Note: Serial Number is masked
 
-This is a NVMe 2.0 drive.
+This is an NVMe 2.0 drive.
 
 Something wrong with `Max Endurance Group Capacity` and `MAXDNA`... I'll check them later.
 
