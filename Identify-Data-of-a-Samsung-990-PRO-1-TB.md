@@ -4,12 +4,10 @@ Note: Serial Number is masked
 
 This is an NVMe 2.0 drive.
 
-Something wrong with `Max Endurance Group Capacity` and `MAXDNA`... I'll check them later.
-
 ```
 [M] PCI Vendor ID (VID): 0x144D
 [M] PCI Subsystem Vendor ID (SSVID): 0x144D
-[M] Serial Number (SN): --------
+[M] Serial Number (SN): S6Z1NJ0TB26888A
 [M] Model Number (MN): Samsung SSD 990 PRO 1TB
 [M] Firmware Revision (FR): 0B2QJXD7
 [M] Recommended Arbitration Burst (RAB): 2 (means 4)
@@ -119,6 +117,8 @@ Something wrong with `Max Endurance Group Capacity` and `MAXDNA`... I'll check t
 [O] Maximum Time for Firmware Activation (MTFA): 0 = undefined
 [O] Host Memory Buffer Preferred Size (HMPRE): 0 = HMB is not supported
 [O] Host Memory Buffer Minimum Size (HMMIN): 0 = HMB is not supported
+[O] Total NVM Capacity (TNVMCAP): 0x000000E8E0DB6000 (byte), about 931 (GiB)
+[O] Unallocated NVM Capacity (UNVMCAP): 0 (byte, or not reported)
 [O] Replay Protected Memory Block Support (RPMBS):
         bit [  2:  0] 0 = Does not support RPMB
 [O] Extended Device Self-test Time (EDSTT): 35 = 35 minutes
@@ -153,7 +153,7 @@ Something wrong with `Max Endurance Group Capacity` and `MAXDNA`... I'll check t
 [O] Number of ANA Group Identifiers (NANAGRPID): 0 (does not support Asymmetric Namespace Access Reporting)
 [O] Persistent Event Log Size (PELS): 0 (does not support Persistent Event Log)
 [O] Domain Identifier: 0 (does not support multiple domains)
-[O] Max Endurance Group Capacity: 140697063783984 (byte)
+[O] Max Endurance Group Capacity (MEGCAP): 0 (This NVM subsystem does not report this value)
 [M] Submission Queue Entry Size (SQES):
         bit [  7:  4] 6 = 64 bytes = The maximum Submission Queue Entry Size when using NVM Command Set
         bit [  3:  0] 6 = 64 bytes = The required Submission Queue Entry Size when using NVM Command Set
@@ -197,7 +197,7 @@ Something wrong with `Max Endurance Group Capacity` and `MAXDNA`... I'll check t
         bit [  1:  0] 0 = SGLs are not supported
 [O] Maximum Number of Allowed Namespaces (MNAN):
         0 (Maximum number of namespaces supported by the NVM subsystem is less than or equal to the value in the NN field)
-[O] Maximum Domain Namespace Attachments (MAXDNA): 140697063784160
+[O] Maximum Domain Namespace Attachments (MAXDNA): 0 (No maximum is specified)
 [O] Maximum I/O Controller Namespace Attachments (MAXCNA): 0 (no maximum is specified)
 [M] NVM Subsystem NVMe Qualified Name (SUBNQN): nqn.1994-11.com.samsung:nvme:990PRO:M.2:S6Z1NJ0TB26888A
 [M] I/O Queue Command Capsule Supported Size (IOCCSZ): 0 (means 0 bytes)
@@ -287,12 +287,10 @@ Something wrong with `Max Endurance Group Capacity` and `MAXDNA`... I'll check t
 
 # Identify Namespace Data
 
-Something wrong with `NVMCAP`...I'll check it later.
-
 ```
-[M] Namespace Size (NSZE): 1953525168 (sectors)
-[M] Namespace Capacity (NCAP): 1953525168 (sectors)
-[M] Namespace Utilization (NUSE): 0 (sectors)
+[M] Namespace Size (NSZE): 1953525168 (sectors), about 931 (GiB)
+[M] Namespace Capacity (NCAP): 1953525168 (sectors), about 931 (GiB)
+[M] Namespace Utilization (NUSE): 1953523968 (sectors), about 931 (GiB)
 [M] Namespace Features (NSFEAT):
         bit [      4] 0 = Does not support NPWG, NPWA, NPDG, NPDA, and NOWS
         bit [      3] 0 = NGUID and EUI64 may be reused
@@ -314,7 +312,7 @@ Something wrong with `NVMCAP`...I'll check it later.
         bit [      1] 0 = Does not support Protection Information Type 2
         bit [      0] 0 = Does not support Protection Information Type 1
 [M] End-to-end Data Protection Settings (DPS):
-        bit [      3] 0 = The protection information, if enabled, is transferred as the last eight bytes of metadata
+        bit [      3] 1 = The protection information, if enabled, is transferred as the first eight bytes of metadata
         bit [  2:  0] 0 = Protection information is not enabled
 [O] Namespace Multi-path I/O and Namespace Sharing Capabilities (NMIC):
         bit [      0] 0 = Is a private namespace and is able to be attached to only one controller at a time
@@ -342,7 +340,7 @@ Something wrong with `NVMCAP`...I'll check it later.
 [O] Maximum Single Source Range Length (MSSRL) = 0
 [O] Maximum Copy Length (MCL) = 0 (sectors)
 [O] Maximum Source Range Count (MSRC) = 0 (means 1 entries)
-[O] NVM Capacity (NVMCAP): 2534421827872 (bytes)
+[O] NVM Capacity (NVMCAP): 0x000000E8E0DB6000 (bytes), about 928 GiB
 [O] ANA Group Identifier (ANAGRPID): n/a (Does not support Asymmetric Namespace Access Reporting)
 [O] Namespace Attributes (NSATTR):
         bit [      0] 0 = This namespace is not write protected
