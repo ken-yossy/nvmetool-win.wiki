@@ -7,7 +7,7 @@ This is an NVMe 2.0 drive.
 ```
 [M] PCI Vendor ID (VID): 0x144D
 [M] PCI Subsystem Vendor ID (SSVID): 0x144D
-[M] Serial Number (SN): S6Z1NJ0TB26888A
+[M] Serial Number (SN): --------
 [M] Model Number (MN): Samsung SSD 990 PRO 1TB
 [M] Firmware Revision (FR): 0B2QJXD7
 [M] Recommended Arbitration Burst (RAB): 2 (means 4)
