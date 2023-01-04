@@ -199,7 +199,7 @@ This is an NVMe 2.0 drive.
         0 (Maximum number of namespaces supported by the NVM subsystem is less than or equal to the value in the NN field)
 [O] Maximum Domain Namespace Attachments (MAXDNA): 0 (No maximum is specified)
 [O] Maximum I/O Controller Namespace Attachments (MAXCNA): 0 (no maximum is specified)
-[M] NVM Subsystem NVMe Qualified Name (SUBNQN): nqn.1994-11.com.samsung:nvme:990PRO:M.2:S6Z1NJ0TB26888A
+[M] NVM Subsystem NVMe Qualified Name (SUBNQN): nqn.1994-11.com.samsung:nvme:990PRO:M.2:--------
 [M] I/O Queue Command Capsule Supported Size (IOCCSZ): 0 (means 0 bytes)
 [M] I/O Queue Response Capsule Supported Size (IORCSZ): 0 (means 0 bytes)
 [M] In Capsule Data Offset (ICDOFF): 0 (means 0 bytes)
