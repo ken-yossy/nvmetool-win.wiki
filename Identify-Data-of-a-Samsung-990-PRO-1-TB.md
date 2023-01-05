@@ -75,7 +75,7 @@ This is an NVMe 2.0 drive.
         bit [      1] 0 = This NVM subsystem is not part of an NVMe Enclosure
         bit [      0] 0 = This NVM subsystem is not part of an NVMe Storage Device
 [M] VPD Write Cycle Information (VWCI):
-        bit [      7] 0 = The VPD Write Cycles Remaining field is valid
+        bit [      7] 0 = The VPD Write Cycles Remaining field is invalid
 [M] Management Endpoint Capabilities (MEC):
         bit [      1] 0 = This NVM subsystem does not contain a Management Endpoint on a PCIe port
         bit [      0] 0 = This NVM subsystem does not contain a Management Endpoint on an SMBus/I2C port
