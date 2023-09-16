@@ -5,12 +5,12 @@
 * Kioxia, [EXCERIA 256 GB](Identify-Data-of-a-Kioxia-EXCERIA-256-GB)
 * Samsung, [970 EVO Plus 500 GB](Identify-Data-of-a-Samsung-970-EVO-Plus-500-GB)
 * Western Digital, [SN550 250GB](Identify-Data-of-a-Western-Digital-SN550-250-GB)
-* Samsung, [990 PRO 1TB](Identify-Data-of-a-Samsung-990-PRO-1-TB) NEW!
-
+* Samsung, [990 PRO 1TB](Identify-Data-of-a-Samsung-990-PRO-1-TB)
+* ADATA, [Legend 800 1TB](Identify-Data-of-a-ADATA-Legend-800-1-TB)
 ## TCG Level 0 discovery data
 
 * [Sumsung 970 EVO Plus](TCG-Level-0-Discovery-Data-of-Sumsung-970-EVO-Plus)
-* [Sumsung 990 PRO](TCG-Level-0-Discovery-Data-of-Sumsung-990-PRO) NEW!
+* [Sumsung 990 PRO](TCG-Level-0-Discovery-Data-of-Sumsung-990-PRO)
 
 ## Others
 
